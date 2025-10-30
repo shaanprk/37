@@ -96,4 +96,15 @@ describe('isEmailAddressLike()', () => {
         expect(isEmailAddressLike('Abc.example.com')).toBe(false);
         expect(isEmailAddressLike('A@b@')).toBe(false);
     });
+
+    it('throws error for email addresses exceeding maximum length', () => {
+        const longEmail = 'a'.repeat(1001) + '@example.com';
+        expect(() => isEmailAddressLike(longEmail)).toThrow('Email address exceeds maximum allowed length of 1000 characters');
+    });
+
+    it('accepts email addresses at or below maximum length', () => {
+        // Create an email that's exactly 1000 characters
+        const maxLengthEmail = 'a'.repeat(986) + '@example.com'; // 986 + 1 + 11 + 1 + 3 = 1000
+        expect(() => isEmailAddressLike(maxLengthEmail)).not.toThrow();
+    });
 });

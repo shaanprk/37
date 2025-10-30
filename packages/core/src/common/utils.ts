@@ -76,6 +76,12 @@ export function normalizeEmailAddress(input: string): string {
  * identifiers for other authentication methods.
  */
 export function isEmailAddressLike(input: string): boolean {
+    // Prevent potential DoS attacks from excessively long input strings
+    // that could cause performance issues with regex processing
+    const MAX_EMAIL_LENGTH = 1000;
+    if (input.length > MAX_EMAIL_LENGTH) {
+        throw new Error(`Email address exceeds maximum allowed length of ${MAX_EMAIL_LENGTH} characters`);
+    }
     return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(input.trim());
 }
 
